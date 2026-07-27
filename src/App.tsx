@@ -1,34 +1,21 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+// este es un material visual de MUI que usaremos en el calendario. 
+import {Container, Typography} from "@mui/material"; 
+// aquí importaremos dayjs para trabajar con las fechas y el componente Dayjs para typescript
+import dayjs, {Dayjs} from "dayjs"; 
 import './App.css'
+import ElegirFecha from './componentes/elegirFecha';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [fecha, setFecha] = useState<Dayjs | null>(dayjs()); 
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Hola mundo!
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <Container>
+      <Typography variant="h4" component="h1" gutterBottom>
+        Bienvenido a AgendaYa
+      </Typography>
+      <ElegirFecha value={fecha} onChange={(newValue) => setFecha(newValue)}/>
+    </Container>
   )
 }
 
